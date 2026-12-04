@@ -13,7 +13,7 @@ on:
 
 jobs:
   scan:
-    # UDS Package Kit v1.34.1's callable scanner expects v1alpha1 image strings.
+    # UDS Package Kit v0.2.3 expects v1alpha1 image strings.
     if: ${{ false }}
     permissions:
       contents: read # Allows reading the content of the repository.
