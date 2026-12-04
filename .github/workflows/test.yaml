@@ -37,7 +37,7 @@ jobs:
   validate:
     needs: check-flavor
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         type: [install, upgrade]
         flavor: [upstream, unicorn]
