@@ -1,0 +1,26 @@
+# Copyright 2024 Defense Unicorns
+# SPDX-License-Identifier: AGPL-3.0-or-later OR LicenseRef-Defense-Unicorns-Commercial
+
+apiVersion: zarf.dev/v1beta1
+kind: ZarfComponentConfig
+metadata:
+  name: valkey-redis-uri-output
+  description: Reads the Valkey password and sets the REDIS_URI package value
+component:
+  actions:
+    onDeploy:
+      onSuccess:
+        - description: Read the Valkey password and set REDIS_URI
+          silent: true
+          cmd: |
+            set -eu
+            primary=$(./zarf tools kubectl get svc valkey-primary -n valkey --ignore-not-found -o name)
+            svc=valkey
+            if [ -n "$primary" ]; then
+              svc=valkey-primary
+            fi
+            password=$(./zarf tools kubectl get secret valkey-password -n valkey -o go-template='{{index .data "valkey-password" | base64decode}}')
+            test -n "$password"
+            printf 'redis://:%s@%s.valkey.svc.cluster.local:6379' "$password" "$svc"
+          setValues:
+            - key: .REDIS_URI

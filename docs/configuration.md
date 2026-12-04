@@ -84,7 +84,10 @@ Valkey is currently configured to expect a single user or workload to be using i
 
 ## Redis URI Output
 
-The optional `valkey-redis-uri-output` component sets a `REDIS_URI` Zarf variable by reading the `valkey-password` secret from the `valkey` namespace. It automatically detects whether the deployment is standalone or HA by checking for the presence of the `valkey-primary` service, and constructs the URI accordingly:
+The optional `valkey-redis-uri-output` component reads the `valkey-password`
+Secret and sets the deployment value `REDIS_URI`. A later templated action in
+the same deployment can access the output as `{{ .Values.REDIS_URI }}`.
+Treat the output as a credential because it contains the Valkey password. It automatically detects whether the deployment is standalone or HA by checking for the presence of the `valkey-primary` service, and constructs the URI accordingly:
 
 - Standalone: `redis://:<password>@valkey-primary.valkey.svc.cluster.local:6379`
 - HA/Sentinel: `redis://:<password>@valkey.valkey.svc.cluster.local:6379`
