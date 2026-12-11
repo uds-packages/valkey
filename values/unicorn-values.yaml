@@ -4,13 +4,13 @@
 image:
   registry: cgr.dev
   repository: defenseunicorns.com/valkey-iamguarded
-  tag: v8.1.12
+  tag: v9.2.2
 
 sentinel:
   image:  # Unicorn flavor option DNE
     registry: cgr.dev
     repository: defenseunicorns.com/valkey-sentinel-iamguarded
-    tag: v8.1.12
+    tag: v9.2.2
 
 metrics:
   image:
